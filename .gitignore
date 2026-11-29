@@ -1,1 +1,5 @@
 venv/
+.ipynb_checkpoints/
+__pycache__/
+python_intro_public_test/
+requirements_2025_26_for_colab_small.txt
