@@ -1,4 +1,4 @@
-#Solving tasks
+# Solving tasks
 
 PROGRESS:
 - [x]  base_task1
