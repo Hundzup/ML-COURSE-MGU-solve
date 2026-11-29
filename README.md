@@ -2,7 +2,7 @@
 
 PROGRESS:
 - [x]  base_task1
-- [ ]  base_task2
+- [x]  base_task2
 - [ ]  research_task1
 - [ ]  base_task3
 - [ ]  research_task2

@@ -7,7 +7,7 @@ def get_part_of_array(X: np.ndarray) -> np.ndarray:
     Вернуть: двумерный массив, состоящий из каждого 4го элемента по оси размерности n 
     и c 120 по 500 c шагом 5 по оси размерности m
     """
-    pass
+    return X[::4, 120:500:5]
 
 
 def sum_non_neg_diag(X: np.ndarray) -> int:
@@ -15,7 +15,13 @@ def sum_non_neg_diag(X: np.ndarray) -> int:
     Вернуть  сумму неотрицательных элементов на диагонали прямоугольной матрицы X. 
     Если неотрицательных элементов на диагонали нет, то вернуть -1
     """
-    pass
+    d = np.diag(X)
+    pos = np.sum(np.where(d >= 0, d, 0))
+    if np.where(d >= 0)[0].size == 0:
+        return -1
+    return pos
+    
+
 
 
 def replace_values(X: np.ndarray) -> np.ndarray:
@@ -25,4 +31,8 @@ def replace_values(X: np.ndarray) -> np.ndarray:
     В каждом столбце отдельно заменить: значения, которые < 0.25M или > 1.5M на -1
     Вернуть: двумерный массив, копию от X, с измененными значениями по правилу выше
     """
-    pass
+    M = X.mean(axis=0)
+    mask = (0.25*M <= X) & (X <= 1.5*M)
+    
+    result = np.where(mask, X, -1)
+    return result
